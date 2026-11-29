@@ -4,7 +4,7 @@ const moment = require("moment-timezone");
 module.exports = {
 	config: {
 		name: "ban",
-		version: "1.4",
+		version: "2.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
