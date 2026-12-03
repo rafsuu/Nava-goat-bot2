@@ -17,19 +17,19 @@ module.exports = {
   },
 
   onStart: async function ({ event, message }) {
-    const ownerName = "MD SALMAN HOSSAIN";
-    const ownerAge = "18";
-    const fbName = "Salman Hossain";
-    const messenger = "https://www.facebook.com/codex.xalman";
-    const whatsapp = "https://wa.me/qr/2SDY4QQTMJR7H1";
-    const telegram = "@Negativexalman";
-    const address = "Narsingdi, Dhaka, Bangladesh";
-    const religion = "Islam";
-    const relationship = "Single";
+    const ownerName = "Owner ツ Rafsuu 🫶👑";
+    const ownerAge = "18🥂";
+    const fbName = "RafsanツBro ✌️";
+    const messenger = "empty";
+    const whatsapp = "empty";
+    const telegram = "empty";
+    const address = "kachua, chandpur✅";
+    const religion = "Islam💥";
+    const relationship = "single💯";
 
     const videoLinks = [
-      "https://files.catbox.moe/2spj4f.mp4",
-      "https://files.catbox.moe/8mj9n3.mp4"
+      "https://files.catbox.moe/b8e0xw.mp4",
+      "https://files.catbox.moe/zzh13n.mp4"
     ];
 
     const videoLink = videoLinks[Math.floor(Math.random() * videoLinks.length)];
@@ -58,7 +58,7 @@ module.exports = {
    🕒 Time (BD)  : ${timeBD.format("hh:mm:ss A")}
 
 💎 Thanks for using my bot!
-⚡ Powered by XALMAN`;
+⚡ Powered by rafsuu🙀`;
 
     try {
       const video = await axios.get(videoLink, {
