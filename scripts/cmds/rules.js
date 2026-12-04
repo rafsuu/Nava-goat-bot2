@@ -3,7 +3,7 @@ const { getPrefix } = global.utils;
 module.exports = {
 	config: {
 		name: "rules",
-		version: "1.6",
+		version: "2.6",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,

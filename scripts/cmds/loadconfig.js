@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: "loadconfig",
 		aliases: ["loadcf"],
-		version: "1.4",
+		version: "2.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,

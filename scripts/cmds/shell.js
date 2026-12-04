@@ -1,64 +1,41 @@
-const { exec } = require("child_process");
-const { removeHomeDir } = global.utils;
-
-const MAX_OUTPUT = 3500;
+const { exec } = require('child_process');
 
 module.exports = {
-	config: {
-		name: "shell",
-		aliases: ["sh", "exec", "run"],
-		version: "1.0",
-		author: "Neoaz 🐊",
-		countDown: 5,
-		role: 2,
-		description: {
-			en: "run a shell command on the bot server"
-		},
-		category: "owner",
-		guide: {
-			en: "{pn} <command>"
-		}
-	},
+  config: {
+    name: "shell",
+    version: "2.0",
+    author: "Samir",
+    countDown: 5,
+    role: 2,
+    shortDescription: "Execute shell commands",
+    longDescription: "",
+    category: "owner",
+    guide: {
+      vi: "{p}{n} <command>",
+      en: "{p}{n} <command>"
+    }
+  },
 
-	langs: {
-		en: {
-			noCommand: "Please enter a shell command to run.",
-			running: "Running...",
-			empty: "(no output)",
-			truncated: "\n... (output truncated)"
-		}
-	},
+  onStart: async function ({ args, message }) {
+    const command = args.join(" ");
 
-	onStart: async function ({ args, message, api, getLang }) {
-		const command = args.join(" ").trim();
-		if (!command)
-			return message.SyntaxError ? message.SyntaxError() : message.reply(getLang("noCommand"));
+    if (!command) {
+      return message.reply("Please provide a command to execute.");
+    }
 
-		const msg = await message.reply(getLang("running"));
+    exec(command, (error, stdout, stderr) => {
+      if (error) {
+        console.error(`Error executing command: ${error}`);
+        return message.reply(`An error occurred while executing the command: ${error.message}`);
+      }
 
-		const result = await new Promise((resolve) => {
-			exec(command, { cwd: process.cwd(), maxBuffer: 1024 * 1024 * 8 }, (err, stdout, stderr) => {
-				resolve({
-					err,
-					stdout: stdout ? String(stdout) : "",
-					stderr: stderr ? String(stderr) : ""
-				});
-			});
-		});
+      if (stderr) {
+        console.error(`Command execution resulted in an error: ${stderr}`);
+        return message.reply(`Command execution resulted in an error: ${stderr}`);
+      }
 
-		let output = (result.stdout + "\n" + result.stderr).trim();
-		output = removeHomeDir(output);
-		if (!output && result.err)
-			output = removeHomeDir(String(result.err.message || result.err));
-		if (!output)
-			output = getLang("empty");
-
-		let body = output;
-		if (body.length > MAX_OUTPUT)
-			body = body.slice(0, MAX_OUTPUT) + getLang("truncated");
-
-		if (msg && msg.messageID && typeof api.editMessage == "function")
-			return await api.editMessage(body, msg.messageID);
-		return message.reply(body);
-	}
+      console.log(`Command executed successfully:\n${stdout}`);
+      message.reply(`Command executed successfully:\n${stdout}`);
+    });
+  }
 };
