@@ -27,8 +27,8 @@ module.exports = {
 					return;
 				const { addedParticipants } = event.logMessageData;
 				for (const user of addedParticipants) {
-					const findUser = warnList.find(item => item.uid == user.userFbId);
-					if (findUser && findUser.list.length >= 3) {
+					const findUser = warnList.find(user => user.userID == user.userID);
+					if (findUser && findUser.list >= 3) {
 						const userName = user.fullName;
 						const uid = user.userFbId;
 						message.send({

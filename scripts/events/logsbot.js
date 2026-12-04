@@ -43,13 +43,13 @@ module.exports = {
 				if (!event.logMessageData.addedParticipants.some(item => item.userFbId == api.getCurrentUserID()))
 					return;
 				threadName = (await api.getThreadInfo(threadID)).threadName;
-				const authorName = author ? await usersData.getName(author) : "Unknown";
+				const authorName = await usersData.getName(author);
 				msg += getLang("added", authorName);
 			}
 			else if (event.logMessageType == "log:unsubscribe") {
 				if (event.logMessageData.leftParticipantFbId != api.getCurrentUserID())
 					return;
-				const authorName = author ? await usersData.getName(author) : "Unknown";
+				const authorName = await usersData.getName(author);
 				const threadData = await threadsData.get(threadID);
 				threadName = threadData.threadName;
 				msg += getLang("kicked", authorName);
