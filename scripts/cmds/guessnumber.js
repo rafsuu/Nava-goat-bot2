@@ -1,5 +1,5 @@
 const { randomString, getTime, convertTime } = global.utils;
-const { createCanvas } = require("canvas");
+const { createCanvas } = require('canvas');
 const rows = [
 	{
 		col: 4,
@@ -22,7 +22,7 @@ module.exports = {
 	config: {
 		name: "guessnumber",
 		aliases: ["guessnum"],
-		version: "1.1",
+		version: "2.1",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
@@ -30,7 +30,7 @@ module.exports = {
 			vi: "Game đoán số",
 			en: "Guess number game"
 		},
-		category: "game",
+		category: "GAMES",
 		guide: {
 			vi: "  {pn} [4 | 5 | 6] [single | multi]: tạo một bàn chơi mới, với:"
 				+ "\n    4 5 6 là số chữ số của số cần đoán, mặc định là 4."

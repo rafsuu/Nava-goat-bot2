@@ -5,7 +5,7 @@ module.exports = {
 	config: {
 		name: "ignoreonlyad",
 		aliases: ["ignoreadonly", "ignoreonlyadmin", "ignoreadminonly"],
-		version: "1.2",
+		version: "2.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
