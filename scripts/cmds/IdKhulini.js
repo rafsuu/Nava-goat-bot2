@@ -73,9 +73,9 @@ module.exports = {
 			ctx.drawImage(template, 0, 0, template.width, template.height);
 
 			// মাঝের বৃত্তের পজিশন ও সাইজ (টেমপ্লেটের অনুপাত অনুযায়ী অটো-অ্যাডজাস্টেড)
-			const circleSize = Math.round(template.width * 0.44);
+			const circleSize = Math.round(template.width * 0.425);
 			const x = Math.round((template.width - circleSize) / 2);
-			const y = Math.round(template.height * 0.245);
+			const y = Math.round(template.height * 0.252);
 
 			ctx.save();
 			ctx.beginPath();
