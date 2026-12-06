@@ -1,5 +1,4 @@
-// code from goatstore
-// api: https://store.agi.bd
+
 const Canvas = require("canvas");
 const fs = require("fs-extra");
 const path = require("path");
