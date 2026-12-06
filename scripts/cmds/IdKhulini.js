@@ -6,18 +6,18 @@ const axios = require("axios");
 const ACCESS_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
 
 // তোমার টেমপ্লেটের ডিরেক্ট ইমেজ লিংক এখানে বসাও
-const TEMPLATE_URL = "https://i.imgur.com/jjMSE1N.jpeg";
+const TEMPLATE_URL = "https://i.postimg.cc/YOUR_TEMPLATE_LINK/id_khulini.jpg";
 
 module.exports = {
 	config: {
 		name: "idkhulini",
 		aliases: ["khulini", "noid"],
-		version: "1.1",
-		author: "YourName",
+		version: "1.2",
+		author: "Mehedi Ahmed",
 		countDown: 5,
 		role: 0,
 		shortDescription: "Funny 'Ami ID khulte chaini' meme command",
-		longDescription: "Put a tagged or replied user's profile picture into the funny meme template with reaction feedback",
+		longDescription: "Put a tagged or replied user's profile picture clearly into the funny meme template",
 		category: "FUN",
 		guide: {
 			en: "{pn} [@tag / reply / blank for self]"
@@ -37,14 +37,13 @@ module.exports = {
 			(event.messageReply && event.messageReply.senderID) ||
 			event.senderID;
 
-		// কাজ শুরু করার সময় 📸 রিঅ্যাক্ট
 		if (api && typeof api.setMessageReaction === "function") {
 			try {
 				await api.setMessageReaction("📸", event.messageID, () => {}, true);
 			} catch {}
 		}
 
-		async function getFbProfilePic(userId, width = 512, height = 512) {
+		async function getFbProfilePic(userId, width = 1024, height = 1024) {
 			const url = `https://graph.facebook.com/${userId}/picture?width=${width}&height=${height}&access_token=${ACCESS_TOKEN}&redirect=false`;
 			try {
 				const res = await axios.get(url);
@@ -56,7 +55,7 @@ module.exports = {
 
 		try {
 			const avatarUrl =
-				(await getFbProfilePic(targetUid)) ||
+				(await getFbProfilePic(targetUid, 1024, 1024)) ||
 				(await usersData.getAvatarUrl(targetUid));
 
 			if (!avatarUrl) {
@@ -76,13 +75,17 @@ module.exports = {
 			const canvas = createCanvas(template.width, template.height);
 			const ctx = canvas.getContext("2d");
 
+			// উচ্চ রেজোলিউশন ও শার্প রেন্ডারিং
+			ctx.imageSmoothingEnabled = true;
+			ctx.imageSmoothingQuality = "high";
+
 			// টেমপ্লেট ড্র করা
 			ctx.drawImage(template, 0, 0, template.width, template.height);
 
 			// মাঝের বৃত্তের পজিশন ও সাইজ
-			const circleSize = Math.round(template.width * 0.425);
+			const circleSize = Math.round(template.width * 0.44);
 			const x = Math.round((template.width - circleSize) / 2);
-			const y = Math.round(template.height * 0.252);
+			const y = Math.round(template.height * 0.245);
 
 			ctx.save();
 			ctx.beginPath();
@@ -96,11 +99,9 @@ module.exports = {
 			);
 			ctx.closePath();
 			ctx.clip();
-			ctx.drawImage(avatarImg, x, y, circleSize, circleSize);
 
-			// PP হালকা ডার্ক করে অস্পষ্ট রাখার জন্য
-			ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-			ctx.fillRect(x, y, circleSize, circleSize);
+			// কোনো ডার্ক ওভারলে ছাড়া আসল স্পষ্ট PP বসানো
+			ctx.drawImage(avatarImg, x, y, circleSize, circleSize);
 			ctx.restore();
 
 			const filePath = path.join(tmpDir, `idkhulini_${targetUid}_${Date.now()}.png`);
@@ -116,7 +117,6 @@ module.exports = {
 						fs.unlinkSync(filePath);
 					} catch {}
 
-					// কাজ শেষ হলে ✅ রিঅ্যাক্ট
 					if (api && typeof api.setMessageReaction === "function") {
 						try {
 							await api.setMessageReaction("✅", event.messageID, () => {}, true);
