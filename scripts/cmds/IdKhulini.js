@@ -5,19 +5,19 @@ const axios = require("axios");
 
 const ACCESS_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
 
-// তোমার টেমপ্লেটের ডিরেক্ট ইমেজ লিংক এখানে বসাও (যেমন imgbb বা postimg থেকে পাওয়া .jpg/.png লিংক)
+// তোমার টেমপ্লেটের ডিরেক্ট ইমেজ লিংক এখানে বসাও
 const TEMPLATE_URL = "https://i.imgur.com/jjMSE1N.jpeg";
 
 module.exports = {
 	config: {
 		name: "idkhulini",
 		aliases: ["khulini", "noid"],
-		version: "1.0",
-		author: "rafsuu",
+		version: "1.1",
+		author: "YourName",
 		countDown: 5,
 		role: 0,
 		shortDescription: "Funny 'Ami ID khulte chaini' meme command",
-		longDescription: "Put a tagged or replied user's profile picture into the funny meme template",
+		longDescription: "Put a tagged or replied user's profile picture into the funny meme template with reaction feedback",
 		category: "FUN",
 		guide: {
 			en: "{pn} [@tag / reply / blank for self]"
@@ -30,12 +30,19 @@ module.exports = {
 		}
 	},
 
-	onStart: async function ({ event, message, usersData, getLang }) {
+	onStart: async function ({ event, message, usersData, getLang, api }) {
 		const mentions = Object.keys(event.mentions || {});
 		const targetUid =
 			mentions[0] ||
 			(event.messageReply && event.messageReply.senderID) ||
 			event.senderID;
+
+		// কাজ শুরু করার সময় 📸 রিঅ্যাক্ট
+		if (api && typeof api.setMessageReaction === "function") {
+			try {
+				await api.setMessageReaction("📸", event.messageID, () => {}, true);
+			} catch {}
+		}
 
 		async function getFbProfilePic(userId, width = 512, height = 512) {
 			const url = `https://graph.facebook.com/${userId}/picture?width=${width}&height=${height}&access_token=${ACCESS_TOKEN}&redirect=false`;
@@ -72,7 +79,7 @@ module.exports = {
 			// টেমপ্লেট ড্র করা
 			ctx.drawImage(template, 0, 0, template.width, template.height);
 
-			// মাঝের বৃত্তের পজিশন ও সাইজ (টেমপ্লেটের অনুপাত অনুযায়ী অটো-অ্যাডজাস্টেড)
+			// মাঝের বৃত্তের পজিশন ও সাইজ
 			const circleSize = Math.round(template.width * 0.425);
 			const x = Math.round((template.width - circleSize) / 2);
 			const y = Math.round(template.height * 0.252);
@@ -90,6 +97,10 @@ module.exports = {
 			ctx.closePath();
 			ctx.clip();
 			ctx.drawImage(avatarImg, x, y, circleSize, circleSize);
+
+			// PP হালকা ডার্ক করে অস্পষ্ট রাখার জন্য
+			ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+			ctx.fillRect(x, y, circleSize, circleSize);
 			ctx.restore();
 
 			const filePath = path.join(tmpDir, `idkhulini_${targetUid}_${Date.now()}.png`);
@@ -100,10 +111,17 @@ module.exports = {
 					body: "🐸 বেচারা আসলেই আইডি খুলতে চায়নি!",
 					attachment: fs.createReadStream(filePath)
 				},
-				() => {
+				async () => {
 					try {
 						fs.unlinkSync(filePath);
 					} catch {}
+
+					// কাজ শেষ হলে ✅ রিঅ্যাক্ট
+					if (api && typeof api.setMessageReaction === "function") {
+						try {
+							await api.setMessageReaction("✅", event.messageID, () => {}, true);
+						} catch {}
+					}
 				}
 			);
 		} catch (err) {
