@@ -1,5 +1,4 @@
-// code from goatstore
-// api: https://store.agi.bd
+
 const axios = require('axios');
 const jimp = require("jimp");
 const fs = require("fs")
