@@ -9,7 +9,7 @@ module.exports = {
     name: "chipay",
     aliases: ["corner", "muri"],
     version: "2.4.9",
-    author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+    author: "𝆠rafsuu",
     countDown: 5,
     role: 0,
     shortDescription: "Fun command with image and stylish caption",
@@ -34,11 +34,11 @@ module.exports = {
     }
 
 /* --- [ 🔐 INTERNAL_SECURE_METADATA ] ---
- * 🤖 BOT NAME: 𝐒𝐈𝐘𝐀𝐌 BOT
- * 👤 OWNER: 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
- * 🔗 FACEBOOK: https://www.facebook.com/profile.php?id=61590360434650
- * 📞 WHATSAPP: +880 01789138157
- * 📍 LOCATION: Kishoreganj, BD
+ * 🤖 BOT NAME: Rafsuu BOT
+ * 👤 OWNER: owner rafsuu
+ * 🔗 FACEBOOK: empty
+ * 📞 WHATSAPP: empty
+ * 📍 LOCATION: chandpur, BD
  * --------------------------------------- */
 
     const imgPath = path.join(cacheDir, `chipay_${Date.now()}.png`);
