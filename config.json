@@ -15,7 +15,7 @@
   "nickNameBot": "NAVA🎀",
   "prefix": ".",
   "noprefix": {
-    "enable": false,
+    "enable": true,
     "notes": "when enabled, bot admins (role 2) can use all commands without any prefix. Ordinary chat text is still ignored unless its first word matches a real command name/alias."
   },
   "unsendOnReaction": {
