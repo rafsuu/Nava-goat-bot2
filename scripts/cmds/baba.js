@@ -9,7 +9,7 @@ module.exports = {
     aliases: ["bhobisshot", "babaon", "babaoff"],
     version: "4.0.0",
     role: 0,
-    author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
+    author: "Rafsan",
     shortDescription: "Magical Fortune Predictor & Auto Target 🔮",
     longDescription: "Predicts funny future with loading message and continuous auto-reply mode.",
     category: "fun",
@@ -131,7 +131,7 @@ async function runBabaPrediction(api, event, senderID, targetID) {
 
   try {
     const loadingText = 
-`🔮 » 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`🔮 » Rafsuu 👑
 ━━━━━━━━━━━━━━━━━━
 বাবা সিয়াম তোমার ভবিষ্যৎবাণী করছে প্লিজ ওয়েট করুন...⏳
 ━━━━━━━━━━━━━━━━━━`;
@@ -152,7 +152,7 @@ async function runBabaPrediction(api, event, senderID, targetID) {
     const loveScore = Math.floor(Math.random() * 101);
 
     const magicResponse = 
-`🔮 » 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+`🔮 » Rafsuu 👑
 ━━━━━━━━━━━━━━━━━━
 
 👤 𝗖 𝗢 𝗥: ${senderName}
@@ -166,7 +166,7 @@ async function runBabaPrediction(api, event, senderID, targetID) {
 » ${randomPrediction}
 
 ━━━━━━━━━━━━━━━━━━
-🏆 » 𝐍𝐈𝐉𝐇𝐔𝐌-𝐂𝐇𝐀𝐓-𝗕𝗢𝗧 ⚡`;
+🏆 » Rafsuu-bot🌚🫶 ⚡`;
 
     await api.sendMessage(magicResponse, threadID, messageID);
 
