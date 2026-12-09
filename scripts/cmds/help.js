@@ -49,7 +49,7 @@ module.exports = {
     name: "help",
     aliases: ["commands", "cmds"],
     version: "3.5",
-    author: "xalman",
+    author: "Rafsuu",
     countDown: 5,
     role: 0,
     shortDescription: { en: "View command usage" },
@@ -105,7 +105,7 @@ module.exports = {
 
       let helpMsg = `╭━━━〔𝙂𝙊𝘼𝙏 𝘽𝙊𝙏 𝙐𝙋𝘿𝘼𝙏𝙀𝘿〕━━━╮
 ┃
-┃ 👑 𝙊𝙒𝙉𝙀𝙍 : 𝙓𝘼𝙇𝙈𝘼𝙉
+┃ 👑 𝙊𝙒𝙉𝙀𝙍 : RAFSUU🌚🫶
 ┃ ⚙️ 𝙋𝙍𝙀𝙁𝙄𝙓 : ${prefix}
 ┃ 📦 𝘾𝙊𝙈𝙈𝘼𝙉𝘿𝙎 : ${totalCommands}
 ┃
