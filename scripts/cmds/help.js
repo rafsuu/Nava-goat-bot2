@@ -3,7 +3,7 @@ const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
 const doNotDelete = "〲 𝙈𝘼𝙔𝘽𝙀 𝙉𝙓 〲";
-const VIDEO_URL = "https://i.imgur.com/CWYuFtO.mp4";
+const VIDEO_URL = "https://i.imgur.com/QeES3zO.mp4";
 
 function getDescription(config, langCode) {
   const desc = config.shortDescription || config.description || config.longDescription;
